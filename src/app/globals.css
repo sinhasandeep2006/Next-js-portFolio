@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+/**
+ * The palette. These values are mirrored from src/design/tokens.ts,
+ * which stays the single source of truth - src/design/tokens.test.ts fails if
+ * the two ever drift. Tailwind 4 declares utilities in CSS, so the duplication
+ * is structural; the test is what makes it safe.
+ */
+@theme {
+  --color-ramp-0: #07070E;
+  --color-ramp-1: #191925;
+  --color-ramp-2: #38384A;
+  --color-ramp-3: #515169;
+  --color-ramp-4: #767694;
+  --color-ramp-5: #8E8EAE;
+  --color-ramp-6: #ADADCD;
+  --color-ramp-7: #D0D0E7;
+  --color-ramp-8: #F4F3FF;
+
+  --color-accent-indigo: #787BF3;
+  --color-accent-violet: #A855F7;
+  --color-accent-magenta: #EC4899;
+  --color-accent-cyan: #22D3EE;
+  --color-accent-mint: #34D399;
+  --color-accent-amber: #F59E0B;
+  --color-accent-ember: #F97316;
+
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-grotesk: var(--font-league-spartan), system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif-display), Georgia, serif;
+
+  /* The type scale, mirrored from SIZE/TRACK in src/design/tokens.ts. Same
+     arrangement as the palette above, and guarded by the same drift test. */
+  --text-title: clamp(1.4rem, 2.6vw, 2.1rem);
+  --text-lead: 1rem;
+  --text-body: 0.9375rem;
+  --text-code: 0.75rem;
+  --text-label: 0.6875rem;
+
+  --tracking-display: -0.035em;
+  --tracking-title: -0.02em;
+  --tracking-body: 0;
+  --tracking-label: 0.22em;
+  --tracking-eyebrow: 0.3em;
+
+  /* Prose measure (MEASURE in tokens.ts), as `max-w-measure`. Past this a line
+     runs longer than the eye can reliably track back to the next one. */
+  --container-measure: 38rem;
+}
+
+html {
+  background: var(--color-ramp-0);
+}
+
+/*
+ * No background here: the aurora sits behind the content, and an opaque body
+ * would paint straight over it. <html> carries the ground colour.
+ */
+body {
+  color: var(--color-ramp-6);
+  font-family: var(--font-grotesk);
+  overflow-x: hidden;
+}
+
+/**
+ * Chapter atmosphere.
+ *
+ * The ground is lit from two corners by the current chapter's pair of hues, so
+ * crossing a chapter boundary changes the temperature of the whole page rather
+ * than only its copy. Registering the two colours with @property is what makes
+ * that a cross-fade instead of a cut; browsers without support simply snap.
+ */
+@property --tint-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f97316;
+}
+@property --tint-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f59e0b;
+}
+
+:root {
+  --tint-a: #f97316;
+  --tint-b: #f59e0b;
+  transition: --tint-a 1400ms ease, --tint-b 1400ms ease;
+}
+
+.wash {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* Two washes rather than a field of blobs: the reference lights the frame
+     from its edges and leaves the centre dark, which is what keeps very large
+     display type readable directly on top of it. */
+  background:
+    radial-gradient(
+      44rem 38rem at 112% 92%,
+      color-mix(in srgb, var(--tint-a) 52%, transparent) 0%,
+      color-mix(in srgb, var(--tint-a) 12%, transparent) 38%,
+      transparent 62%
+    ),
+    radial-gradient(
+      34rem 44rem at -14% 46%,
+      color-mix(in srgb, var(--tint-b) 34%, transparent) 0%,
+      color-mix(in srgb, var(--tint-b) 8%, transparent) 36%,
+      transparent 60%
+    );
+}
+
+/* A slow bloom, so the lit corners breathe rather than sit still. */
+.wash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    28rem 24rem at 94% -4%,
+    color-mix(in srgb, var(--tint-a) 20%, transparent) 0%,
+    transparent 58%
+  );
+  animation: bloom 18s ease-in-out infinite;
+}
+
+@keyframes bloom {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* The live-state breath. Reserved for elements that are genuinely active. */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Failure jitter - two frames, then still. Reserved for the failed state. */
+@keyframes jitter {
+  0% {
+    transform: translateX(-2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/**
+ * Film grain. Monochrome flattens easily; grain restores the sense of a
+ * physical instrument.
+ */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /*
+   * The display heading's line mask.
+   *
+   * The rule above collapses durations, but the heading's travel is an inline
+   * transform computed from scroll progress, and no media query can reach it.
+   * Left alone, a reduced-motion reader would arrive at a heading parked
+   * outside its own mask — the entrance would not have hidden the motion, it
+   * would have hidden the words. Parking the line at rest is what makes the
+   * mask safe to use at all.
+   */
+  .line-mask > * {
+    transform: none !important;
+  }
+}
+
+/*
+ * Fade up as the element scrolls into view. Native scroll-driven animation, so
+ * no JS; browsers without view timelines simply show the element.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-in {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
+/**
+ * Scrim for text that sits over the particle field. Motion must never run
+ * underneath copy meant to be read, so every centred text block in acts 02-07
+ * carries one of these: a soft radial well that lifts type clear of the field.
+ */
+.scrim {
+  position: relative;
+}
+
+.scrim::before {
+  content: "";
+  position: absolute;
+  /* Horizontal bleed is kept modest and the act wrappers clip it: an -18%
+     inset escapes the parent far enough to widen the document and give the
+     page a horizontal scrollbar at phone widths. */
+  inset: -12% -6%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    var(--color-ramp-0) 0%,
+    color-mix(in srgb, var(--color-ramp-0) 88%, transparent) 45%,
+    transparent 78%
+  );
+}
+
+/* Scrolling is held while the entry loader is up. */
+body[data-loading='true'] {
+  overflow-y: hidden;
+}
+
+/* The header belongs to the site, not to the entry sequence. */
+body[data-loading='true'] .site-header {
+  opacity: 0;
+}
+
+
+/**
+ * Self-drawing diagrams.
+ *
+ * Some acts show a construction rather than a state — the architecture graph
+ * builds itself out of nodes and edges. Scrubbing that with scroll makes the
+ * reader responsible for animating it, and the diagram only ever looks right at
+ * one scroll speed. These run on their own clock the moment the act arrives.
+ *
+ * CSS rather than a rAF loop on purpose: the animation then costs nothing per
+ * frame and never re-renders React, and prefers-reduced-motion collapses it to
+ * the finished state through the global rule above.
+ */
+.diagram-node {
+  opacity: 0;
+  animation: diagram-node-in 520ms ease-out forwards;
+}
+
+.diagram-edge {
+  /* Longer than any path in these diagrams, so one value serves all of them
+     and no path needs measuring. */
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: diagram-edge-draw 760ms ease-in-out forwards;
+}
+
+@keyframes diagram-node-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes diagram-edge-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/**
+ * Keyboard focus.
+ *
+ * There was no focus style anywhere on this site, which on a near-black ground
+ * means the browser default is close to invisible — a keyboard user had no way
+ * to tell where they were. This is deliberately a blanket rule rather than a
+ * per-component one: every link and button gets it, including ones not written
+ * yet.
+ *
+ * :focus-visible rather than :focus, so a mouse click never leaves a ring
+ * behind. The ring is drawn in the current chapter's colour, which keeps it
+ * inside the design instead of reading as browser chrome.
+ */
+:focus-visible {
+  outline: 2px solid var(--tint-b, var(--color-ramp-8));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/**
+ * A comfortable hit area for small type links.
+ *
+ * The labels on this site are 10px mono, which is a ~13px tall target — far
+ * under the 44px minimum. The pseudo-element grows the clickable region
+ * without touching layout, so nothing moves and nothing else has to change.
+ */
+.link-inline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-inline::after {
+  content: "";
+  position: absolute;
+  /* Vertical padding reaches 44px; horizontal stays inside the smallest gap
+     used between these links (24px) so neighbouring targets never overlap. */
+  inset: -16px -8px;
+}
