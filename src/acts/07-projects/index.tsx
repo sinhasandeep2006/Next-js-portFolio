@@ -10,7 +10,18 @@ import { ProjectTerminal } from './ProjectTerminal'
 function Shot({ project, className }: { project: Project; className: string }) {
   return (
     <div className={`overflow-hidden border border-ramp-2 bg-ramp-1 ${className}`}>
-      {project.image ? (
+      {project.video ? (
+        <video
+          src={project.video}
+          aria-label={`${project.name} demo`}
+          className="h-full w-full object-cover object-top"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
+      ) : project.image ? (
         <img
           src={project.image}
           alt={`${project.name} screenshot`}

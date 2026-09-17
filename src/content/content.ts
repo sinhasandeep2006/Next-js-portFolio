@@ -109,6 +109,19 @@ export const projects: Project[] = [
   },
   {
     n: '02',
+    name: 'SOLAR SYSTEM 3D',
+    positioning:
+      'An interactive 3D solar system in the browser: orbiting planets you can fly around and inspect, rendered with React Three Fiber and post-processing bloom inside a Next.js app.',
+    tech: ['Next.js', 'React', 'Three.js', 'React Three Fiber', 'Drei', 'Postprocessing', 'Zustand', 'TypeScript'],
+    pipeline: ['MODEL', 'ORBIT', 'LIGHT', 'RENDER'],
+    liveUrl: 'https://solar3d-beta.vercel.app/',
+    sourceUrl: 'https://github.com/sinhasandeep2006/Solar-system-3d',
+    backendUrl: null,
+    image: null,
+    video: '/projects/solar-system-3d.mp4',
+  },
+  {
+    n: '03',
     name: 'AI RESUME ANALYZER',
     positioning:
       'An AI resume analysis platform: drag-and-drop upload, PDF parsing and evaluation workflows behind an interactive React front end.',
@@ -121,7 +134,7 @@ export const projects: Project[] = [
     video: null, // TODO:ASSET
   },
   {
-    n: '03',
+    n: '04',
     name: '3D SHIRT CUSTOMIZER',
     positioning:
       'Design a shirt in real time: pick colours, upload logos or generate AI textures with DALL·E, rendered in Three.js over a Node and MongoDB backend with Cloudinary uploads.',
@@ -134,7 +147,7 @@ export const projects: Project[] = [
     video: null,
   },
   {
-    n: '04',
+    n: '05',
     name: 'TASK BUDDY',
     positioning:
       'A collaborative task manager with Firebase Google sign-in, role-based admin dashboards, progress charts, file uploads and Excel report exports behind JWT-secured APIs.',
@@ -147,7 +160,7 @@ export const projects: Project[] = [
     video: null,
   },
   {
-    n: '05',
+    n: '06',
     name: 'FOREVER',
     positioning:
       'A full-stack eCommerce platform: product search, carts and checkout through Stripe and Razorpay, with an admin dashboard for products and analytics and JWT-based auth.',
@@ -160,7 +173,7 @@ export const projects: Project[] = [
     video: null,
   },
   {
-    n: '06',
+    n: '07',
     name: 'BST VISUALIZER',
     positioning:
       'An interactive teaching tool that animates binary search tree insertion, deletion and traversal in D3.js, with controls for the pace of each step.',
@@ -173,7 +186,7 @@ export const projects: Project[] = [
     video: null,
   },
   {
-    n: '07',
+    n: '08',
     name: 'HANGMAN',
     positioning:
       'The classic word game in React and TypeScript, with keyboard interaction, visual feedback on every guess and a layout that works on any screen.',
@@ -186,7 +199,7 @@ export const projects: Project[] = [
     video: null,
   },
   {
-    n: '08',
+    n: '09',
     name: 'STORY APP',
     positioning:
       'A MERN travel journal: write, edit and search stories by date or keyword, with JWT auth, Multer media uploads and a personal dashboard.',
@@ -199,7 +212,7 @@ export const projects: Project[] = [
     video: null,
   },
   {
-    n: '09',
+    n: '10',
     name: 'ADOUGHRABLE',
     positioning:
       'A blogging platform for baking and recipes, with dynamic search, full post CRUD and JWT login, server-rendered with EJS over MongoDB.',
@@ -209,32 +222,6 @@ export const projects: Project[] = [
     sourceUrl: 'https://github.com/sinhasandeep2006/bloging',
     backendUrl: null,
     image: '/projects/adoughrable.png',
-    video: null,
-  },
-  {
-    n: '10',
-    name: 'CFG TO PDA',
-    positioning:
-      'An educational tool that converts context-free grammars into equivalent pushdown automata and visualises the transitions in D3.js as they are built.',
-    tech: ['JavaScript', 'D3.js', 'HTML', 'CSS'],
-    pipeline: ['GRAMMAR', 'CONVERT', 'VISUALISE'],
-    liveUrl: 'https://convert-cga-to-pda.vercel.app/',
-    sourceUrl: 'https://github.com/sinhasandeep2006/Convert_cga_to_pda',
-    backendUrl: null,
-    image: '/projects/cfg-to-pda.png',
-    video: null,
-  },
-  {
-    n: '11',
-    name: 'USER MANAGEMENT',
-    positioning:
-      'A responsive CRUD front end over a third-party API, with Bootstrap modals, dynamic forms and error handling on every request.',
-    tech: ['React', 'Vite', 'Bootstrap', 'Axios'],
-    pipeline: ['CREATE', 'READ', 'UPDATE', 'DELETE'],
-    liveUrl: 'https://user-mangment.vercel.app/',
-    sourceUrl: 'https://github.com/sinhasandeep2006/user-Mangment',
-    backendUrl: null,
-    image: '/projects/user-management.png',
     video: null,
   },
 ]
