@@ -43,7 +43,7 @@ export function Act10Rag() {
               return (
                 <li
                   key={stage.label}
-                  className="relative grid grid-cols-[3.5rem_1fr] items-center gap-6 py-5"
+                  className="relative grid grid-cols-[3.5rem_1fr] items-center gap-6 py-4 lg:py-5"
                 >
                   {/* The spine, drawn between consecutive stages. */}
                   {i < STAGES.length - 1 && (

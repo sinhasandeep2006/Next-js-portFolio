@@ -22,7 +22,7 @@ export function Act12BuildLog() {
           sub="Short captures from the machine this was built on."
           progress={p}
         >
-          <div className="grid gap-px bg-ramp-2 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-2 gap-px bg-ramp-2 xl:grid-cols-3">
             {buildLog.map((tile, i) => {
               const t = reveal(build, (i / buildLog.length) * 0.7, (i / buildLog.length) * 0.7 + 0.3)
               return (
@@ -57,8 +57,8 @@ export function Act12BuildLog() {
                     />
                   )}
 
-                  <figcaption className="absolute inset-x-0 bottom-0 flex items-baseline justify-between p-5">
-                    <span className="font-grotesk text-[13px] font-bold uppercase tracking-[0.06em] text-ramp-8">
+                  <figcaption className="absolute inset-x-0 bottom-0 flex items-baseline justify-between p-3 sm:p-5">
+                    <span className="font-grotesk text-[11px] font-bold sm:text-[13px] uppercase tracking-[0.06em] text-ramp-8">
                       {tile.label}
                     </span>
                     <span className="font-mono text-label tracking-label text-ramp-4">

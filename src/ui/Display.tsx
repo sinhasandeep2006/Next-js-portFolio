@@ -141,7 +141,7 @@ export function Display({
   return (
     <div className={centred ? 'text-center' : 'text-left'}>
       {eyebrow && (
-        <p className="mb-6 font-mono text-label uppercase tracking-eyebrow text-ramp-5">
+        <p className="mb-4 font-mono lg:mb-6 text-label uppercase tracking-eyebrow text-ramp-5">
           {eyebrow}
         </p>
       )}
@@ -172,7 +172,7 @@ export function Display({
 
       {sub && (
         <p
-          className="mt-7 font-grotesk text-[clamp(0.95rem,1.5vw,1.25rem)] font-medium"
+          className="mt-4 font-grotesk lg:mt-7 text-[clamp(0.95rem,1.5vw,1.25rem)] font-medium"
           style={{
             color: 'var(--tint-b)',
             // One beat behind the grotesk line, for the same reason.

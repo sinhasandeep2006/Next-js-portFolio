@@ -111,7 +111,7 @@ export function Act01Identity() {
           </div>
         </div>
 
-        <p className="absolute bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.28em] text-ramp-5">
+        <p className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 whitespace-nowrap lg:block font-mono text-[10px] uppercase tracking-[0.28em] text-ramp-5">
           {identity.scrollPrompt}
           <span className="ml-3 inline-block animate-[breathe_2.4s_ease-in-out_infinite]">
             &darr;

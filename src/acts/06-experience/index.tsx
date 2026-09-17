@@ -55,14 +55,14 @@ export function Act06Experience() {
               return (
                 <li
                   key={role.n}
-                  className="[grid-area:1/1] border-t border-ramp-2 pt-5 lg:pt-8"
+                  className="[grid-area:1/1] border-t border-ramp-2 pt-4 lg:pt-8"
                   style={{
                     opacity: t,
                     transform: `translateY(${(1 - inT) * 2.5}rem)`,
                     pointerEvents: t > 0.5 ? 'auto' : 'none',
                   }}
                 >
-                  <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 font-mono text-label uppercase tracking-label text-ramp-5">
+                  <div className="mb-3 flex flex-wrap lg:mb-4 items-baseline justify-between gap-x-6 gap-y-2 font-mono text-label uppercase tracking-label text-ramp-5">
                     <span>
                       <span className="text-ramp-7">{role.n}</span>
                       <span className="mx-2 text-ramp-4">/</span>
@@ -91,7 +91,7 @@ export function Act06Experience() {
                     </p>
                     <p className="mt-1 max-w-measure font-grotesk text-body text-ramp-5">{role.summary}</p>
 
-                    <ul className="mt-4 max-w-measure space-y-1.5 lg:mt-5 lg:space-y-2">
+                    <ul className="mt-3 max-w-measure space-y-1.5 lg:mt-5 lg:space-y-2">
                       {role.responsibilities.map((line) => (
                         <li
                           key={line}
@@ -104,7 +104,7 @@ export function Act06Experience() {
                     </ul>
                   </div>
 
-                  <p className="mt-5 font-mono text-label uppercase tracking-label text-ramp-4">
+                  <p className="mt-4 font-mono text-label lg:mt-5 uppercase tracking-label text-ramp-4">
                     {role.tech.join('  /  ')}
                   </p>
                 </li>

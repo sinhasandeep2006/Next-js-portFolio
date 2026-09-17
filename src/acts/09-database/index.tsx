@@ -59,7 +59,7 @@ export function Act09Database() {
           sub="Three collections, two references, one source of truth."
           progress={p}
         >
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-2 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
             {COLLECTIONS.map((col, i) => {
               const t = reveal(build, i * 0.22, i * 0.22 + 0.3)
               return (
@@ -68,7 +68,7 @@ export function Act09Database() {
                   className="border border-ramp-2 bg-ramp-0/70 backdrop-blur-sm"
                   style={{ opacity: t, transform: `translateY(${(1 - t) * 2}rem)` }}
                 >
-                  <p className="border-b border-ramp-2 px-5 py-3 font-mono text-[11px] tracking-[0.2em] text-ramp-8">
+                  <p className="border-b border-ramp-2 px-4 py-2 font-mono sm:px-5 sm:py-3 text-[11px] tracking-[0.2em] text-ramp-8">
                     {col.name}
                   </p>
                   <ul>
@@ -79,7 +79,11 @@ export function Act09Database() {
                       return (
                         <li
                           key={field}
-                          className="flex items-baseline justify-between gap-4 border-b border-ramp-1 px-5 py-2.5 last:border-b-0"
+                          // Every collection has an _id; on a phone the three
+                          // repeats cost a table's worth of height to say nothing.
+                          className={`items-baseline justify-between gap-4 border-b border-ramp-1 px-4 py-1.5 last:border-b-0 sm:px-5 sm:py-2.5 ${
+                            field === '_id' ? 'hidden sm:flex' : 'flex'
+                          }`}
                           style={{ opacity: rowT }}
                         >
                           <span className="font-mono text-[11px] text-ramp-7">{field}</span>

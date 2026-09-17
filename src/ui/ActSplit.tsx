@@ -53,7 +53,10 @@ export function ActSplit({
   const bodyIn = contentOpacity(progress, 0.2)
 
   return (
-    <div className="absolute inset-0 flex items-center">
+    // Below lg the columns stack and can run taller than a phone screen.
+    // Centred, that overflow split both ways and pushed the eyebrow under the
+    // site header; top-aligned, the heading always clears it.
+    <div className="absolute inset-0 flex items-start lg:items-center">
       <div
         className={`mx-auto grid w-[min(94vw,88rem)] items-center gap-y-6 pt-16 lg:gap-y-10 lg:gap-x-14 lg:pt-0 ${
           wide ? 'lg:grid-cols-[minmax(22rem,40%)_1fr]' : 'lg:grid-cols-[minmax(19rem,32%)_1fr]'

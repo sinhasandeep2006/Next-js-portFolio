@@ -22,10 +22,17 @@ describe('content', () => {
     }
   })
 
-  it('carries exactly the two case-study projects', () => {
-    expect(projects).toHaveLength(2)
+  it('leads with the multilanguage system and numbers projects in order', () => {
     expect(projects[0].name).toBe('MULTILANGUAGE SYSTEM')
-    expect(projects[1].name).toBe('AI RESUME ANALYZER')
+    expect(projects.map((p) => p.n)).toEqual(
+      projects.map((_, i) => String(i + 1).padStart(2, '0')),
+    )
+  })
+
+  it('points every project screenshot at a file that exists', () => {
+    for (const p of projects) {
+      if (p.image) expect(existsSync(join(process.cwd(), 'public', p.image)), p.image).toBe(true)
+    }
   })
 
   it('gives every project a non-empty tech list and pipeline', () => {

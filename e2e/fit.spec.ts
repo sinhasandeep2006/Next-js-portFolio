@@ -30,23 +30,6 @@ const PINNED = [
   '16-notes-contact',
 ]
 
-/**
- * Acts known to overflow at phone width, with the measurement at the time of
- * writing. These are not content bugs — they are the one structural issue
- * documented as P1-2 in docs/ui-ux-audit.md: below `lg` the two columns stack
- * inside a frame that is still pinned to one viewport. Fixing it means not
- * pinning below `lg`, which also needs the per-act scroll lengths in
- * registry.ts to adapt, so it is its own piece of work rather than a patch.
- *
- * Listed here rather than skipped, so the suite still fails if a new act joins
- * them or a listed one gets worse.
- */
-const KNOWN_OVERFLOW: Record<string, number> = {
-  '06-experience': 900,
-  '09-database': 990,
-  '12-build-log': 1650,
-}
-
 async function tallestIn(page: import('@playwright/test').Page, id: string) {
   return page.evaluate((i) => {
     const frame = document.getElementById(i)!.querySelector('.sticky') as HTMLElement | null
@@ -87,7 +70,7 @@ for (const vp of [
         if (!r) continue
 
         // A 2px allowance for subpixel rounding on fractional viewport units.
-        const budget = vp.w >= 1024 ? r.frame + 2 : (KNOWN_OVERFLOW[id] ?? r.frame + 2)
+        const budget = r.frame + 2
         if (r.content > budget) {
           failures.push(`${id} @${at}: content ${r.content}px in a ${r.frame}px frame (budget ${budget})`)
         }
