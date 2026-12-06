@@ -396,3 +396,26 @@ body[data-loading='true'] .site-header {
      used between these links (24px) so neighbouring targets never overlap. */
   inset: -16px -8px;
 }
+
+/* Easter egg: the chaos deploy's kernel panic. Reduced motion collapses these via the rule above. */
+.egg-hot { animation: egg-shake 90ms infinite; }
+.egg-hot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgb(220 38 38 / 0.25);
+  animation: egg-flash 250ms infinite alternate;
+}
+.egg-hot .egg-log { animation: egg-glitch 300ms infinite; }
+@keyframes egg-shake {
+  25% { transform: translate(-6px, 3px); }
+  50% { transform: translate(5px, -4px); }
+  75% { transform: translate(-3px, -2px); }
+}
+@keyframes egg-flash { from { opacity: 0.2; } }
+@keyframes egg-glitch {
+  0% { text-shadow: 2px 0 #f0f, -2px 0 #0ff; }
+  33% { clip-path: inset(20% 0 30% 0); transform: translateX(-8px); }
+  66% { clip-path: inset(50% 0 10% 0); transform: translateX(8px); text-shadow: -3px 0 #f0f, 3px 0 #0ff; }
+}

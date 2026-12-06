@@ -4,6 +4,7 @@ import { ActSplit } from '@/ui/ActSplit'
 import { useActProgress } from '@/scroll/useActProgress'
 import { reveal } from '@/scroll/progress'
 import { experience } from '@/content/content'
+import { ACTS } from '@/acts/registry'
 
 /**
  * The experience chapter.
@@ -15,9 +16,16 @@ import { experience } from '@/content/content'
  */
 export function Act06Experience() {
   const p = useActProgress('06-experience')
-  // The act's beats start here, just past the heading's own entrance.
-  const START = 0.15
-  const span = (1 - START) / experience.length
+  // The frame is only pinned between these two points: progress runs over
+  // (height + 100vh), but the sticky frame holds still for just (height - 100vh)
+  // of it. Every role has to land inside that window — spreading them to 1.0
+  // put the last role after the pin released, so it scrolled away unread.
+  const H = ACTS.find((a) => a.id === '06-experience')!.heightVh
+  const PIN_IN = 100 / (H + 100)
+  const PIN_OUT = H / (H + 100)
+  // The first role finishes arriving just as the frame pins.
+  const START = PIN_IN * 0.6
+  const span = (PIN_OUT - START) / experience.length
   const TOTAL = String(experience.length).padStart(2, '0')
 
   return (

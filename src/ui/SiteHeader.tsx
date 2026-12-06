@@ -12,7 +12,7 @@ export function SiteHeader() {
   return (
     <header className="site-header pointer-events-none fixed inset-x-0 top-0 z-40 transition-opacity duration-500">
       <div className="mx-auto flex w-[min(94vw,88rem)] items-center justify-between py-6">
-        <p className="pointer-events-auto flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-ramp-7">
+        <p data-egg="name" className="pointer-events-auto flex select-none items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-ramp-7">
           {identity.name}
           <span aria-hidden="true" style={{ color: 'var(--tint-b)' }}>
             &#10022;

@@ -23,13 +23,13 @@ export const identity = {
    * the LeetCode count in `achievements`.
    */
   figures: ['03 ROLES', '8.9 CGPA', '300+ DSA'],
-  keywords: ['RAG', 'React', 'Next.js', 'Go', 'Docker', 'TypeScript', 'Kafka', 'Flutter'],
+  keywords: ['Go', 'RAG', 'Kubernetes', 'TypeScript', 'FastAPI', 'Docker', 'Next.js', 'Flutter'],
 }
 
 export const education = {
   degree: 'B.TECH COMPUTER SCIENCE',
   institution: 'GURU GOBIND SINGH INDRAPRASTHA UNIVERSITY',
-  duration: '2023 → PRESENT',
+  duration: '2023 → 2027 (EXPECTED)',
   score: '8.9 CGPA',
   coursework: ['DATA STRUCTURES & ALGORITHMS', 'OOPS', 'DBMS', 'OPERATING SYSTEMS', 'COMPUTER NETWORKS'],
 }
@@ -53,17 +53,16 @@ export const experience: Experience[] = [
   {
     n: '01',
     company: 'MODICARE',
-    role: 'SOFTWARE DEVELOPMENT INTERN (IT)',
+    role: 'SDE INTERN (R&D)',
     duration: 'JUN 2026 → PRESENT',
-    summary: 'AI platforms, agent infrastructure and self-service apps for the KK Modi Group.',
+    summary: 'In-house monitoring, endpoint management and AI tools for Modi Enterprises.',
     responsibilities: [
-      'AI Roshini: built an interactive learning platform end to end — voice input, RAG retrieval and response generation behind a whiteboard UI.',
-      'Shipped a RAG pipeline over 5 PDFs (~1.2K chunks), prototyped on ChromaDB before moving to a JSONL chunk store.',
-      'Integrated DeepSeek and Hindi/Hinglish models through Next.js and Express APIs.',
-      'APM: tested 50+ REST APIs across 30+ microservices and added a hash-based caching layer to cut redundant computation.',
-      'Kirosk: built a self-service kiosk app in Expo and React Native, integrating 30+ APIs from concept to production.',
+      'Pulse APM: replaced a paid APM tool (~$36K/year saved); tracks 22.8M+ requests and ~97M traces a day at 99.99% success, on 30× less memory.',
+      'Endpoint Manager: ManageEngine replacement for 500 Windows devices — Go agent, FastAPI + PostgreSQL, RBAC/MFA, patch rollout rings. 199 releases, 4.5K+ tests.',
+      'AI Roshni: Hindi-first AI tutor on an animated whiteboard, with RAG over 1.2K+ chunks and source-cited answers.',
+      'Kiosk: shipped a 20-screen self-service store kiosk solo, with OTP login, UPI payments and 30+ APIs.',
     ],
-    tech: ['TYPESCRIPT', 'NEXT.JS', 'REACT NATIVE', 'GO', 'RAG', 'DOCKER'],
+    tech: ['GO', 'TYPESCRIPT', 'PYTHON', 'FASTAPI', 'POSTGRESQL', 'OPENTELEMETRY', 'RAG', 'AWS'],
   },
   {
     n: '02',
@@ -96,6 +95,71 @@ export const experience: Experience[] = [
 export const projects: Project[] = [
   {
     n: '01',
+    name: 'PULSE APM',
+    positioning:
+      'Self-hosted application performance monitoring for Node services, their Postgres databases and servers: every request traced into its SQL and host over OpenTelemetry, with no code changes in the monitored apps, a nightly AI-written health report and Microsoft 365 sign-in.',
+    tech: ['Go', 'OpenTelemetry', 'PostgreSQL', 'React', 'Node.js', 'pm2', 'Entra ID'],
+    pipeline: ['INSTRUMENT', 'TRACE', 'STORE', 'ANALYSE', 'ALERT'],
+    liveUrl: null,
+    sourceUrl: null,
+    backendUrl: null,
+    image: '/projects/pulse-apm.png',
+    video: null,
+  },
+  {
+    n: '02',
+    name: 'ENDPOINT CENTRAL',
+    positioning:
+      'An endpoint management platform for a company PC fleet: a Go agent reports inventory, runs patch scans and installs and updates itself, while a Python server and web console queue jobs and open remote desktop and file sessions through MeshCentral.',
+    tech: ['Go', 'Python', 'PostgreSQL', 'Alembic', 'MeshCentral', 'MSI', 'Jenkins'],
+    pipeline: ['ENROL', 'INVENTORY', 'SCAN', 'PATCH', 'CONTROL'],
+    liveUrl: null,
+    sourceUrl: null,
+    backendUrl: null,
+    image: '/projects/endpoint-central.png',
+    video: null,
+  },
+  {
+    n: '03',
+    name: 'MODICARE SIGNAGE',
+    positioning:
+      'A native Android digital-signage player: syncs playlists in the background, caches images and video for offline playback with ExoPlayer, starts on boot and keeps itself alive with a watchdog service.',
+    tech: ['Kotlin', 'Jetpack Compose', 'Media3 ExoPlayer', 'WorkManager', 'Coroutines', 'OkHttp', 'Glide'],
+    pipeline: ['SYNC', 'CACHE', 'PLAY', 'WATCH'],
+    liveUrl: null,
+    sourceUrl: null,
+    backendUrl: null,
+    image: null,
+    video: null,
+  },
+  {
+    n: '04',
+    name: 'MODIWAY AI ONBOARDING',
+    positioning:
+      'A Hindi-first onboarding assistant that talks a new user through saving money and growing a network, in sync across chat, voice and an animated 3D whiteboard; the LLM phrases the narration while every rupee is computed in code.',
+    tech: ['React', 'TypeScript', 'React Three Fiber', 'Material UI', 'Node.js', 'Express', 'OpenAI', 'Sarvam AI', 'Web Speech API'],
+    pipeline: ['LISTEN', 'UNDERSTAND', 'COMPUTE', 'NARRATE', 'DRAW'],
+    liveUrl: null,
+    sourceUrl: null,
+    backendUrl: null,
+    image: '/projects/modiway-onboarding.png',
+    video: null,
+  },
+  {
+    n: '05',
+    name: 'MODICARE STORE KIOSK',
+    positioning:
+      'An in-store self-service kiosk app in Expo React Native: product browsing, cart, offers, coupons and wallet against the live shopping API, with a 90-second idle reset and Android APK builds for the store panels.',
+    tech: ['React Native', 'Expo Router', 'TypeScript', 'TanStack Query', 'Zustand', 'NativeWind', 'Axios'],
+    pipeline: ['ATTRACT', 'BROWSE', 'CART', 'ORDER', 'RESET'],
+    liveUrl: null,
+    sourceUrl: null,
+    backendUrl: null,
+    image: '/projects/store-kiosk.png',
+    video: null,
+  },
+  {
+    n: '06',
     name: 'MULTILANGUAGE SYSTEM',
     positioning:
       'A multilingual content delivery platform with real-time translation, scaled through Redis caching and Kafka queues behind a containerised Node API.',
@@ -108,7 +172,20 @@ export const projects: Project[] = [
     video: null, // TODO:ASSET
   },
   {
-    n: '02',
+    n: '07',
+    name: 'KUBESENTINEL',
+    positioning:
+      'A Kubernetes incident investigation tool in Go: detects 7 failure patterns, collects evidence from Kubernetes and Prometheus, and ranks root-cause hypotheses with supporting and contradicting evidence, plus a read-only remediation advisor. Validated against 8 failure-simulation workloads and shipped as non-root, distroless Docker images.',
+    tech: ['Go', 'Kubernetes', 'Prometheus', 'PostgreSQL', 'React', 'Docker'],
+    pipeline: ['DETECT', 'COLLECT', 'HYPOTHESISE', 'RANK', 'ADVISE'],
+    liveUrl: null,
+    sourceUrl: 'https://github.com/sinhasandeep2006/kubesentinel',
+    backendUrl: null,
+    image: null,
+    video: null,
+  },
+  {
+    n: '08',
     name: 'SOLAR SYSTEM 3D',
     positioning:
       'An interactive 3D solar system in the browser: orbiting planets you can fly around and inspect, rendered with React Three Fiber and post-processing bloom inside a Next.js app.',
@@ -121,7 +198,7 @@ export const projects: Project[] = [
     video: '/projects/solar-system-3d.mp4',
   },
   {
-    n: '03',
+    n: '09',
     name: 'AI RESUME ANALYZER',
     positioning:
       'An AI resume analysis platform: drag-and-drop upload, PDF parsing and evaluation workflows behind an interactive React front end.',
@@ -134,7 +211,7 @@ export const projects: Project[] = [
     video: null, // TODO:ASSET
   },
   {
-    n: '04',
+    n: '10',
     name: '3D SHIRT CUSTOMIZER',
     positioning:
       'Design a shirt in real time: pick colours, upload logos or generate AI textures with DALL·E, rendered in Three.js over a Node and MongoDB backend with Cloudinary uploads.',
@@ -147,7 +224,7 @@ export const projects: Project[] = [
     video: null,
   },
   {
-    n: '05',
+    n: '11',
     name: 'TASK BUDDY',
     positioning:
       'A collaborative task manager with Firebase Google sign-in, role-based admin dashboards, progress charts, file uploads and Excel report exports behind JWT-secured APIs.',
@@ -160,7 +237,7 @@ export const projects: Project[] = [
     video: null,
   },
   {
-    n: '06',
+    n: '12',
     name: 'FOREVER',
     positioning:
       'A full-stack eCommerce platform: product search, carts and checkout through Stripe and Razorpay, with an admin dashboard for products and analytics and JWT-based auth.',
@@ -173,7 +250,7 @@ export const projects: Project[] = [
     video: null,
   },
   {
-    n: '07',
+    n: '13',
     name: 'BST VISUALIZER',
     positioning:
       'An interactive teaching tool that animates binary search tree insertion, deletion and traversal in D3.js, with controls for the pace of each step.',
@@ -186,7 +263,7 @@ export const projects: Project[] = [
     video: null,
   },
   {
-    n: '08',
+    n: '14',
     name: 'HANGMAN',
     positioning:
       'The classic word game in React and TypeScript, with keyboard interaction, visual feedback on every guess and a layout that works on any screen.',
@@ -199,7 +276,7 @@ export const projects: Project[] = [
     video: null,
   },
   {
-    n: '09',
+    n: '15',
     name: 'STORY APP',
     positioning:
       'A MERN travel journal: write, edit and search stories by date or keyword, with JWT auth, Multer media uploads and a personal dashboard.',
@@ -212,7 +289,7 @@ export const projects: Project[] = [
     video: null,
   },
   {
-    n: '10',
+    n: '16',
     name: 'ADOUGHRABLE',
     positioning:
       'A blogging platform for baking and recipes, with dynamic search, full post CRUD and JWT login, server-rendered with EJS over MongoDB.',
@@ -242,19 +319,19 @@ export const stack = [
   'Express',
   'Python',
   'Go',
+  'FastAPI',
   'Flutter',
-  'React Native',
   'MongoDB',
   'PostgreSQL',
   'MySQL',
   'Redis',
-  'Kafka',
+  'Elasticsearch',
   'Docker',
+  'Kubernetes',
   'AWS',
   'Linux',
   'RAG',
   'LangChain',
-  'CI/CD',
 ]
 
 /**
@@ -423,10 +500,16 @@ export const scripts = {
   contact,
   eggCommands: {
     help: { description: 'List available commands' },
-    projects: { description: 'View projects' },
+    whoami: { description: 'Who is this' },
     experience: { description: 'View experience' },
+    projects: { description: 'View projects' },
     stack: { description: 'View technology stack' },
     github: { description: 'Open GitHub' },
-    contact: { description: 'Contact Sandeep' },
+    contact: { description: 'Jump to contact' },
+    hire: { description: 'Email Sandeep' },
+    deploy: { description: 'Ship it to prod' },
+    'sudo rm -rf /': { description: "Don't." },
+    clear: { description: 'Clear the screen' },
+    exit: { description: 'Close the terminal' },
   } as Record<string, { description: string }>,
 }

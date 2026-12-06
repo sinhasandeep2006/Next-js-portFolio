@@ -18,6 +18,14 @@ export function scrollToId(id: string) {
   else el.scrollIntoView()
 }
 
+/** Freezes the page under a full-screen overlay so the acts don't advance behind it. */
+export function lockScroll(on: boolean) {
+  if (active) {
+    if (on) active.stop()
+    else active.start()
+  } else document.documentElement.style.overflow = on ? 'hidden' : ''
+}
+
 export function LenisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches

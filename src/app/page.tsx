@@ -5,6 +5,7 @@ import { ChapterTint } from '@/ui/ChapterTint'
 import { SiteHeader } from '@/ui/SiteHeader'
 import { Acts } from '@/acts'
 import { Loader } from '@/ui/loader/Loader'
+import { EasterEggs } from '@/ui/eggs/EasterEggs'
 
 export default function Page() {
   return (
@@ -17,6 +18,7 @@ export default function Page() {
         <Acts />
       </main>
       <ChapterIndicator />
+      <EasterEggs />
     </LenisProvider>
   )
 }

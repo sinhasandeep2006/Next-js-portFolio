@@ -41,7 +41,8 @@ export const ACTS: readonly ActMeta[] = [
   { id: '03-data', order: 3, heightVh: 250, chapters: one('IDENTITY') },
   { id: '04-portrait', order: 4, heightVh: 250, chapters: one('IDENTITY') },
   { id: '05-shatter', order: 5, heightVh: 200, chapters: one('IDENTITY') },
-  { id: '06-experience', order: 6, heightVh: 200, chapters: one('EXPERIENCE') },
+  // ~100vh of pinned dwell per role, so every role gets a full read.
+  { id: '06-experience', order: 6, heightVh: 450, chapters: one('EXPERIENCE') },
   // Flows with its content (one card per project), so this is only a floor.
   { id: '07-projects', order: 7, heightVh: 100, chapters: one('WORK') },
   { id: '08-under-the-hood', order: 8, heightVh: 160, chapters: one('SYSTEM') },
